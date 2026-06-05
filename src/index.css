@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-luxury-gold: #D4AF37;
+  --color-luxury-amber: #FACC15;
+  --color-luxury-goldDark: #AA882C;
+  --color-luxury-goldLight: #F3E5AB;
+
+  --color-bg-dark: #0A0A0A;
+  --color-bg-cardDark: #171717;
+  --color-bg-light: #F8F9FA;
+  --color-bg-cardLight: #FFFFFF;
+
+  --font-sans: 'Outfit', sans-serif;
+
+  --shadow-glass-dark: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  --shadow-glass-light: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+  --shadow-gold-glow: 0 0 15px rgba(212, 175, 55, 0.2);
+  --shadow-gold-glow-hover: 0 0 25px rgba(212, 175, 55, 0.4);
+
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 12s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased transition-colors duration-300;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.5);
+}
+
+/* Premium Glassmorphism classes */
+.glass-premium-dark,
+.glass-premium-light {
+  background: rgba(20, 20, 20, 0.6) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45) !important;
+  color: #ffffff !important;
+}
+
+/* Ensure readability of text inside glass cards across light and dark theme toggles */
+.glass-premium-dark h1, .glass-premium-light h1,
+.glass-premium-dark h2, .glass-premium-light h2,
+.glass-premium-dark h3, .glass-premium-light h3,
+.glass-premium-dark span, .glass-premium-light span,
+.glass-premium-dark p, .glass-premium-light p,
+.glass-premium-dark button, .glass-premium-light button,
+.glass-premium-dark input, .glass-premium-light input,
+.glass-premium-dark label, .glass-premium-light label {
+  color: #ffffff !important;
+}
+
+/* Maintain grey tones for metadata/subtexts for visual hierarchy */
+.glass-premium-dark .text-neutral-400, .glass-premium-light .text-neutral-400,
+.glass-premium-dark .text-neutral-500, .glass-premium-light .text-neutral-500 {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Preserve gold accents */
+.glass-premium-dark .text-luxury-gold, .glass-premium-light .text-luxury-gold,
+.glass-premium-dark .text-luxury-amber, .glass-premium-light .text-luxury-amber {
+  color: #D4AF37 !important;
+}
+
+/* Charts text colors inside cards */
+.glass-premium-dark .recharts-text, .glass-premium-light .recharts-text {
+  fill: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Leaflet styles fix for gold theme */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.75rem;
+  background-color: #171717 !important;
+}
+
+.dark .leaflet-tile-container img {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+/* Custom chart tooltips */
+.recharts-default-tooltip {
+  background-color: rgba(23, 23, 23, 0.9) !important;
+  border: 1px solid rgba(212, 175, 55, 0.3) !important;
+  border-radius: 8px !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.light .recharts-default-tooltip {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(212, 175, 55, 0.5) !important;
+  color: #171717 !important;
+}
